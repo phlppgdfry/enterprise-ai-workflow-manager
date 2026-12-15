@@ -1,13 +1,16 @@
 {
   "name": "Enterprise AI Workflow Manager",
-  "description": "Production-ready Human-in-the-Loop workflow engine with cryptographic SHA-256 audit logs, PostgreSQL persistence, and built-in Model Context Protocol (MCP) server.",
+  "version": "2.0.0",
+  "description": "Multi-tenant Human-in-the-Loop AI workflow engine with RBAC, prompt-injection guardrails, hash-chained SHA-256 audit logs, HMAC webhooks, PostgreSQL persistence, and JSON-RPC 2.0 MCP server.",
   "category": "Enterprise & Automation",
   "language": "python",
   "tags": [
     "enterprise",
     "workflow-automation",
+    "multi-tenant",
     "mcp",
     "human-in-the-loop",
+    "rbac",
     "governance",
     "fastapi",
     "postgresql"

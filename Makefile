@@ -3,8 +3,8 @@
 help:
 	@echo "Beschikbare opdrachten:"
 	@echo "  make install  - Installeer vereiste Python dependencies"
-	@echo "  make test     - Voer de geautomatiseerde testsuite uit"
-	@echo "  make run      - Start de lokale FastAPI server op poort 8000"
+	@echo "  make test     - Voer de volledige geautomatiseerde testsuite uit"
+	@echo "  make run      - Start de FastAPI server op poort 5000 (of PORT env var)"
 
 install:
 	pip install -r requirements.txt

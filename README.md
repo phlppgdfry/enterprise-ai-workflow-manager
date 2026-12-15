@@ -1,82 +1,52 @@
-# Enterprise AI Workflow Manager
+# Enterprise AI Workflow Manager (v2.0)
 
-[![Python Test Suite](https://img.shields.io/badge/pytest-passing-success)](tests/)
-[![Replit Ready](https://img.shields.io/badge/Replit-CloudRun%20Ready-blue)](.replit)
-[![LinkedIn Verified](https://img.shields.io/badge/LinkedIn-Connected%20Apps-0A66C2)](https://linkedin.com)
-[![Governance](https://img.shields.io/badge/Governance-HITL%20%2B%20SHA--256-orange)](docs/ARCHITECTURE.md)
+[![CI](https://github.com/phlppgdfry/enterprise-ai-workflow-manager/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[![Replit Ready](https://img.shields.io/badge/Replit-CloudRun%20%2B%20PostgreSQL-blue)](.replit)
+[![MCP 2.0](https://img.shields.io/badge/MCP-JSON--RPC%202.0-8B5CF6)](backend/mcp_server.py)
+[![Governance](https://img.shields.io/badge/Governance-Multi--Tenant%20HITL%20%2B%20SHA--256-orange)](docs/ARCHITECTURE.md)
 
-Een productieklare, geauditeerde webapplicatie en workflow-engine die ongestructureerde bedrijfsverzoeken vertaalt naar veilige, geautomatiseerde werkstromen met **Human-in-the-Loop (HITL)** fiattering en cryptografische traceerbaarheid.
+Een multi-tenant, productieklare webapplicatie en AI-governance workflow-engine die bedrijfsverzoeken vertaalt naar veilige, geautomatiseerde werkstromen met **Human-in-the-Loop (HITL)** fiattering, **RBAC**, **prompt-injectie guardrails**, **cryptografisch geketende SHA-256 audit logs**, **HMAC-SHA256 webhooks** en een **JSON-RPC 2.0 Model Context Protocol (MCP) server**.
 
-Ontworpen als referentie-implementatie voor **Replit Builder Certification (Level 4 — Advanced Builder)** en **LinkedIn Connected Apps**.
-
----
-
-## 🏛️ Belangrijkste Eigenschappen
-
-- **AI Intent & Impact Reasoning:** Automatische classificatie van inkomende verzoeken en dynamische risicoscore-berekening.
-- **Human-in-the-Loop Governance:** Financiële en operationele drempels blokkeren destructieve API-mutaties tot een bevoegd menselijk akkoord is geregistreerd.
-- **Onveranderlijk Audit Logboek:** Elke statuswijziging, LLM-redenering en gebruikersactie wordt cryptografisch vastgelegd met SHA-256 checksums.
-- **PostgreSQL Datalaag:** Enterprise-datamodel met tabellen voor workflows, stappen, fiatteringen en RBAC-rollen (zie [`docs/SCHEMA.sql`](docs/SCHEMA.sql)).
-- **Replit & Cloud Native:** Direct uitvoerbaar lokaal en met 1 klik te deployen via de meegeleverde [`.replit`](.replit)-configuratie.
+Ontworpen als complete referentie-architectuur voor **Replit Builder Certification (Level 1 t/m Level 5 — Master Builder)** en **LinkedIn Connected Apps**.
 
 ---
 
-## 📊 Architectuur
+## 🏛️ Kernfunctionaliteit
 
-```mermaid
-flowchart LR
-    A[Bedrijfsverzoek] --> B[FastAPI Gateway]
-    B --> C[AI Risk & Intent Analyzer]
-    C --> D{Risicoscore ≥ 0.50?}
-    D -- Ja --> E[Human Approval Queue]
-    E -- Akkoord --> F[Enterprise ERP Connector]
-    E -- Afgekeurd --> G[Status: REJECTED]
-    D -- Nee --> F
-    F --> H[(SHA-256 Audit Trail)]
-```
-
-Raadpleeg [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) voor de volledige architectuurspecificatie en systeemdiagrammen.
+- **Multi-Tenant Isolatie (Level 5):** Strikte scheiding per organisatie via `X-Tenant-ID` (standaard `default` en `acme-eu` geconfigureerd, plus API om nieuwe tenants aan te maken).
+- **Persistente SQLAlchemy 2.0 Datalaag (Level 2):** Gebruikt automatisch **Replit PostgreSQL** zodra `DATABASE_URL` aanwezig is, met naadloze SQLite-fallback lokaal.
+- **RBAC & Beveiligingsmiddleware (Level 3 & 4):** Afgedwongen rollen (`ADMIN`, `OPERATOR`, `AUDITOR`, `VIEWER`), optionele `X-API-Key`, Four-Eyes beleid, sliding-window rate limiting en security headers.
+- **Hybride AI Risk Analyzer & Guardrails (Level 2 & 4):** Gestructureerde prompts in [`prompts/risk_assessment.md`](prompts/risk_assessment.md), deterministische risicoregels, prompt-injectie detectie én optionele live OpenAI/Anthropic-verrijking via Replit Secrets.
+- **Tamper-Evident SHA-256 Hash-Chain (Level 4):** Elke audit-entry ketent cryptografisch aan de voorgaande checksum, met live verificatie (`/api/audit-logs/verify`) en JSONL-export (`/api/audit-logs/export`).
+- **HMAC-SHA256 Webhooks (Level 3):** SSRF-beveiligde uitgaande event-notificaties met cryptografische handtekening.
+- **JSON-RPC 2.0 MCP Server (Level 5):** Standaard `POST /mcp` (`initialize`, `tools/list`, `tools/call`, `resources/list`, `resources/read`) plus REST endpoints (`/mcp/tools`, `/mcp/execute`) met 6 governance-tools.
+- **Interactieve Governance Console:** Live Tenant/RBAC switcher, quick-test presets (inclusief prompt-injectie simulatie), audit chain verifier, MCP Playground en Replit L1–L5 Readiness overzicht.
 
 ---
 
 ## 🚀 Snelle Start
 
-### 1. Vereisten
-- Python 3.11+
-- Git
-
-### 2. Installatie & Testen
-
 ```bash
-# Clone de repository
-git clone https://github.com/phlppgdfry/enterprise-ai-workflow-manager.git
-cd enterprise-ai-workflow-manager
-
-# Installeer afhankelijkheden
+# Installeer dependencies
 make install
 
-# Voer de geautomatiseerde testsuite uit
+# Draai de volledige geautomatiseerde testsuite
 make test
 
-# Start de API-server
+# Start de applicatie op http://localhost:5000
 make run
 ```
 
-De interactieve OpenAPI-documentatie is direct beschikbaar op `http://localhost:8000/docs`.
+- **Interactieve UI:** `http://localhost:5000/`
+- **OpenAPI / Swagger:** `http://localhost:5000/docs`
+- **Health Check:** `http://localhost:5000/health`
+- **Replit L1–L5 Readiness:** `http://localhost:5000/api/certification/readiness`
 
 ---
 
-## 🎓 Certificering & Portfolio Koppeling
+## 🎓 Replit Certification & LinkedIn
 
-Dit project dekt de vijf officiële niveaus van het **Replit Builder Certification**-programma:
-
-- 🟢 **Level 1 (Beginner Builder):** Georganiseerde workspace, gedocumenteerde API, `.replit`-configuratie.
-- 🔵 **Level 2 (Core Builder):** Relationeel PostgreSQL datamodel, persistente status, gestructureerde prompts.
-- 🟣 **Level 3 (Proficient Builder):** REST API-integraties, foutafhandeling, rate-limiting & middleware.
-- 🟠 **Level 4 (Advanced Builder):** End-to-end HITL workflow governance, geautomatiseerde testsuite, observability.
-- 🏆 **Level 5 (Master Builder):** Herbruikbare enterprise-architectuur en open governance-standaarden.
-
-Zie [`CERTIFICATION_ROADMAP.md`](CERTIFICATION_ROADMAP.md) voor de volledige koppelingsgids naar LinkedIn Connected Apps en [`CREDITS_AND_EXECUTION_LOG.md`](CREDITS_AND_EXECUTION_LOG.md) voor het actuele uitvoerings- en sessielogboek.
+Zie [`CERTIFICATION_ROADMAP.md`](CERTIFICATION_ROADMAP.md) voor het volledige stappenplan om op Replit **Level 5 — Master Builder** te behalen en je geverifieerde badge aan LinkedIn te koppelen, [`prompts/replit_agent_playbook.md`](prompts/replit_agent_playbook.md) voor kant-en-klare Replit Agent prompts, en [`docs/EVIDENCE.md`](docs/EVIDENCE.md) voor het actuele verificatiedossier.
 
 ---
 

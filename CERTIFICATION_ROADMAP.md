@@ -1,48 +1,50 @@
-# 🎓 Replit Builder Certification Roadmap & LinkedIn Strategy
+# 🎓 Replit Builder Certification Roadmap & LinkedIn Strategie (Max Level: Level 5)
 
-Dit stappenplan vertaalt de officiële criteria van het **Replit Builder Certification**-programma en **LinkedIn Connected Apps** naar concrete, aantoonbare artefacten in dit project.
+> **Belangrijk om te weten:** Het officiële Replit Builder Certification-programma kent **5 niveaus** (*Level 1 Beginner Builder* t/m **Level 5 Master Builder** — er is geen Level 6). Replit berekent je geverifieerde niveau **automatisch op basis van je actieve platformgebruik op Replit zelf** (betaald Core/Pro-abonnement, actieve live deployments, Replit Agent-sessies, gekoppelde PostgreSQL databases/Secrets en openbare templates) — niet enkel op basis van een lokale Git-repo.
 
 ---
 
-## 1. De Vijf Replit Builder Niveaus & Projectdekking
+## 1. De Vijf Officiële Replit Builder Niveaus & Dekking
 
-| Niveau | Officiële Benaming | Officiële Criteria | Hoe dit project dit bewijst (`enterprise-ai-workflow-manager`) | Status |
+| Niveau | Officiële Benaming | Wat Replit Beoordeelt | Codebase Bewijs (`enterprise-ai-workflow-manager` v2.0) | Status Codebase |
 |---|---|---|---|---|
-| 🟢 **Level 1** | **Beginner Builder** | Workspace gebruiken, prompts schrijven, eenvoudige projecten publiceren | Gestructureerde repository, duidelijke setup-instructies, `.replit`-configuratie en frontend UI. | ✅ Gedekt |
-| 🔵 **Level 2** | **Core Builder** | Complexere apps bouwen, data opslaan, AI Agent duidelijke context geven | PostgreSQL datamodel, persistente workflows, gestructureerde prompts in `prompts/`, modulaire context. | ✅ Gedekt |
-| 🟣 **Level 3** | **Proficient Builder** | Externe services integreren, apps configureren, resources optimaliseren | REST API integraties (Replit MCP, webhooks, externe databronnen), middleware, foutafhandeling, rate limiting. | ✅ Gedekt |
-| 🟠 **Level 4** | **Advanced Builder** | Productierijpe apps bouwen, volledige ontwikkelprocessen beheren, geavanceerde prompting | End-to-end Human-in-the-Loop workflow engine, rolgebaseerde autorisatie (RBAC), geautomatiseerde testsuite, CI/CD, observability dashboard. | 🎯 Doel |
-| 🏆 **Level 5** | **Master Builder** | Complexe problemen zelfstandig oplossen, platformmogelijkheden uitbreiden, bijdragen aan de community | Multi-tenant architectuur, open source community templates, overdraagbare architectuurpattern. | ⏳ Toekomst |
+| 🟢 **Level 1** | **Beginner Builder** | Workspace gebruiken, prompts schrijven, projecten publiceren | `.replit` CloudRun config, `main.py` op poort `5000`, interactieve UI + OpenAPI `/docs`. | ✅ Klaar |
+| 🔵 **Level 2** | **Core Builder** | Complexere apps bouwen, data persistent opslaan, context voor Agent | SQLAlchemy 2.0 ORM met Replit PostgreSQL (`DATABASE_URL`) + SQLite fallback, `replit.md`, `prompts/`. | ✅ Klaar |
+| 🟣 **Level 3** | **Proficient Builder** | Externe services koppelen, Secrets/configuratie, resource-optimalisatie | HMAC-SHA256 Webhook Dispatcher, OpenAI/Anthropic Secrets-adapter, Rate-Limiting & Security Middleware. | ✅ Klaar |
+| 🟠 **Level 4** | **Advanced Builder** | Productierijpe apps, volledige dev-workflow, observability & security | HITL workflow engine, RBAC (`ADMIN/OPERATOR/AUDITOR/VIEWER`), Prompt-Injection Guardrails, Hash-Chained SHA-256 Audit, JSONL export, GitHub Actions CI. | ✅ Klaar |
+| 🏆 **Level 5** | **Master Builder** | Complexe problemen zelfstandig oplossen, platform uitbreiden, community | Multi-Tenant architectuur (`X-Tenant-ID`), JSON-RPC 2.0 MCP Server (6 tools + resources), herbruikbare `template.json` voor Replit Community. | ✅ Klaar |
 
 ---
 
-## 2. LinkedIn Connected Apps Koppelingsgids
+## 2. Wat jij nog op Replit.com moet doen om Level 5 vrij te spelen
 
-LinkedIn ondersteunt directe integratie met Replit en GitHub via **Connected Apps**.
+Omdat Replit de certificeringsscore koppelt aan **echte activiteit op jouw Replit-account**, doorloop je deze stappen direct op [replit.com](https://replit.com):
 
-### A. Koppeling tot stand brengen
-1. Log in op Replit en navigeer naar [Replit Certifications](https://replit.com/certifications).
-2. Start de beoordeling op basis van je actieve projecten.
-3. Klik op **Connect to LinkedIn** om je **Verified Proficiency** badge toe te voegen aan je profiel.
-4. Ga op LinkedIn naar **Instellingen & Privacy → Gegevensbeheer → Verbonden apps** en verifieer dat **Replit** en **GitHub** actief gekoppeld zijn.
-
-### B. Profielpresentatie (De Drie Bewijslagen)
-* **Laag 1 — Verified Proficiency:**  
-  Officiële Replit Builder badge (Level 3 of Level 4) zichtbaar onder Licenties & Certificaten.
-* **Laag 2 — Uitgelicht Project (Featured):**  
-  Directe link naar de live Replit demo en de GitHub repository `phlppgdfry/enterprise-ai-workflow-manager`.
-* **Laag 3 — Vaardigheden (Top 5 Skills):**  
-  1. *Solution Architecture*  
-  2. *AI-Assisted Development*  
-  3. *Workflow Automation*  
-  4. *Business Process Management*  
-  5. *API & Systems Integration*
+1. **Actief abonnement controleren:** Zorg dat je een actief **Replit Core** of **Replit Pro** abonnement hebt (vereist voor automatische certificeringstracking).
+2. **Importeer / Pull deze repository in Replit:**
+   - Open je bestaande Replit project (of importeer `github.com/phlppgdfry/enterprise-ai-workflow-manager`).
+   - Zorg dat de laatste commits (`v2.0.0`) gesynct zijn.
+3. **Activeer Replit PostgreSQL + Secrets (Level 2 & 3 platformsignaal):**
+   - Voeg via het Replit Tools-paneel **PostgreSQL** toe (injecteert automatisch `DATABASE_URL`).
+   - Voeg in **Replit Secrets** minimaal `SECRET_KEY` (en optioneel `OPENAI_API_KEY` + `ENABLE_LIVE_LLM=true`) toe.
+   - Gebruik de prompts uit [`prompts/replit_agent_playbook.md`](prompts/replit_agent_playbook.md) in **Replit Agent** zodat Replit Agent-activiteit op jouw account wordt geregistreerd.
+4. **Publiceer als Live Production Deployment (zwaarste weegfactor):**
+   - Klik op **Deploy → Autoscale / CloudRun** en houd de deployment actief draaiend.
+   - Verifieer live op je `.replit.app` URL:
+     - `GET /health` → `"database_backend": "postgresql"`
+     - `GET /api/certification/readiness` → `"codebase_readiness": "LEVEL_5_READY"`
+5. **Schaal op naar Level 5 (Volume + Community):**
+   - Replit weegt voor **Level 5 Master Builder** ook platformbreedte mee: **meerdere live gedeployde apps**, consistent Agent-gebruik en community-bijdragen.
+   - Publiceer dit project (of een openbare versie zonder secrets) als **Replit Template** met `template.json`, en deploy indien nodig 2–3 extra echte micro-apps (bijv. een MCP Client dashboard, een AI Evaluator app, of een API Gateway) zodat je accountvolume boven de Level 5 drempel uitkomt.
 
 ---
 
-## 3. Beoordelings- en Bewijsmatrix (Rubric)
+## 3. LinkedIn Connected Apps Koppeling
 
-Volgens de evidence-first standaard uit `ai-mastery-lab`:
-- Geen certificeringsclaim zonder werkende repository en geautomatiseerde tests.
-- Elk onderdeel bevat reproductie-instructies (`make test` of `npm test`).
-- Architectuurbeslissingen zijn vastgelegd in `docs/ARCHITECTURE.md`.
+1. Ga naar [replit.com/certifications](https://replit.com/certifications) (of je Replit profiel-dashboard).
+2. Klik op **Add to LinkedIn / Connect to LinkedIn** om je geverifieerde **Replit Builder** credential te koppelen.
+3. De badge op LinkedIn wordt automatisch geüpdatet zodra je niveau stijgt.
+4. Zet onder **LinkedIn → Uitgelicht (Featured)**:
+   - De live `.replit.app` URL van de *Enterprise AI Workflow Manager*.
+   - De GitHub-repo `https://github.com/phlppgdfry/enterprise-ai-workflow-manager`.
+5. Koppel de top-vaardigheden: *Solution Architecture*, *AI-Assisted Development*, *Workflow Automation*, *API & Systems Integration*, *Governance & Compliance*.
